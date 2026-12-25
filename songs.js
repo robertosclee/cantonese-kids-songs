@@ -1,8 +1,9 @@
+// Songs with full words. `video` is a YouTube id. Songs that only link to a recording are in recordings.js.
 // Each line pairs Chinese text with one jyutping syllable per Chinese character.
 // `npm test` checks that the counts match.
 export const songs = [
   {
-    id: "moonlight", icon: "🌙", color: "#3d4f9f", title: "月光光", titleJp: "jyut6 gwong1 gwong1", titleEn: "Moonlight",
+    id: "moonlight", video: "mzltHYeSlEs", icon: "🌙", color: "#3d4f9f", title: "月光光", titleJp: "jyut6 gwong1 gwong1", titleEn: "Moonlight",
     about: "A bedtime lullaby from farming life.",
     lines: [
       ["月光光，照地堂；", "jyut6 gwong1 gwong1 ziu3 dei6 tong4", "Moonlight shines on the courtyard."],
@@ -14,7 +15,7 @@ export const songs = [
     ],
   },
   {
-    id: "heavy-rain", icon: "☔", color: "#1f6f8b", title: "落雨大", titleJp: "lok6 jyu5 daai6", titleEn: "Heavy rain",
+    id: "heavy-rain", video: "ZcsiPU_mP0Y", icon: "☔", color: "#1f6f8b", title: "落雨大", titleJp: "lok6 jyu5 daai6", titleEn: "Heavy rain",
     about: "A rainy-day rhyme from old Guangzhou.",
     lines: [
       ["落雨大，水浸街，", "lok6 jyu5 daai6 seoi2 zam3 gaai1", "Heavy rain is falling, water floods the street."],
@@ -25,7 +26,7 @@ export const songs = [
     ],
   },
   {
-    id: "little-bird", icon: "🐦", color: "#b5482f", title: "有隻雀仔跌落水", titleJp: "jau5 zek3 zoek3 zai2 dit3 lok6 seoi2", titleEn: "A little bird fell in the water",
+    id: "little-bird", video: "p4aFX4AO4fE", icon: "🐦", color: "#b5482f", title: "有隻雀仔跌落水", titleJp: "jau5 zek3 zoek3 zai2 dit3 lok6 seoi2", titleEn: "A little bird fell in the water",
     about: "Sung to the tune of London Bridge Is Falling Down.",
     lines: [
       ["有隻雀仔跌落水，", "jau5 zek3 zoek3 zai2 dit3 lok6 seoi2", "A little bird fell in the water,"],
@@ -35,7 +36,7 @@ export const songs = [
     ],
   },
   {
-    id: "round-and-round", icon: "🌀", color: "#8a5a00", title: "氹氹轉", titleJp: "tam4 tam4 zyun3", titleEn: "Round and round",
+    id: "round-and-round", video: "40AJUf8E-Fk", icon: "🌀", color: "#8a5a00", title: "氹氹轉", titleJp: "tam4 tam4 zyun3", titleEn: "Round and round",
     about: "Hold hands and spin in a circle.",
     lines: [
       ["氹氹轉，菊花園，", "tam4 tam4 zyun3 guk1 faa1 jyun4", "Round and round the chrysanthemum garden."],
@@ -46,7 +47,7 @@ export const songs = [
     ],
   },
   {
-    id: "touch-the-bugs", icon: "🐛", color: "#3f7a34", title: "點蟲蟲", titleJp: "dim2 cung4 cung4", titleEn: "Touch the bugs",
+    id: "touch-the-bugs", video: "8_aO8OUdJAY", icon: "🐛", color: "#3f7a34", title: "點蟲蟲", titleJp: "dim2 cung4 cung4", titleEn: "Touch the bugs",
     about: "Tap baby's index fingers together, then let them fly apart.",
     lines: [
       ["點蟲蟲，蟲蟲飛，", "dim2 cung4 cung4 cung4 cung4 fei1", "Touch the bugs, the bugs fly away,"],
@@ -56,7 +57,7 @@ export const songs = [
     ],
   },
   {
-    id: "sitting-in-a-row", icon: "🥟", color: "#a13d63", title: "排排坐", titleJp: "paai4 paai4 co5", titleEn: "Sitting in a row",
+    id: "sitting-in-a-row", video: "JG8iVvceaS0", icon: "🥟", color: "#a13d63", title: "排排坐", titleJp: "paai4 paai4 co5", titleEn: "Sitting in a row",
     about: "The animals do the chores while everyone sits down to eat.",
     lines: [
       ["排排坐，食粉果，", "paai4 paai4 co5 sik6 fan2 gwo2", "Sitting in a row, eating dumplings."],
@@ -65,7 +66,7 @@ export const songs = [
     ],
   },
   {
-    id: "little-rooster", icon: "🐓", color: "#a8401c", title: "雞公仔", titleJp: "gai1 gung1 zai2", titleEn: "Little rooster",
+    id: "little-rooster", video: "SKaazLZinRc", icon: "🐓", color: "#a8401c", title: "雞公仔", titleJp: "gai1 gung1 zai2", titleEn: "Little rooster",
     about: "An old rhyme about a new bride's hard life. This is the opening.",
     lines: [
       ["雞公仔，尾彎彎，", "gai1 gung1 zai2 mei5 waan1 waan1", "Little rooster with a curved tail."],
@@ -75,7 +76,7 @@ export const songs = [
     ],
   },
   {
-    id: "whose-rooster", icon: "🥚", color: "#6a4a9c", title: "何家公雞何家猜", titleJp: "ho4 gaa1 gung1 gai1 ho4 gaa1 caai1", titleEn: "Whose rooster? Guess!",
+    id: "whose-rooster", video: "ipS9sKKwYxo", icon: "🥚", color: "#6a4a9c", title: "何家公雞何家猜", titleJp: "ho4 gaa1 gung1 gai1 ho4 gaa1 caai1", titleEn: "Whose rooster? Guess!",
     about: "A guessing game. This is the opening; the animals that follow change from version to version.",
     lines: [
       ["何家公雞何家猜，", "ho4 gaa1 gung1 gai1 ho4 gaa1 caai1", "Whose rooster is it? Whose turn to guess?"],
@@ -83,7 +84,7 @@ export const songs = [
     ],
   },
   {
-    id: "mosquito-net", icon: "🦟", color: "#28707a", title: "打開蚊帳", titleJp: "daa2 hoi1 man1 zoeng3", titleEn: "Open the mosquito net",
+    id: "mosquito-net", video: "Cu_eINPm7Tk", icon: "🦟", color: "#28707a", title: "打開蚊帳", titleJp: "daa2 hoi1 man1 zoeng3", titleEn: "Open the mosquito net",
     about: "Fits the tune of Frère Jacques. Wave a pretend fan!",
     lines: [
       ["打開蚊帳，打開蚊帳，", "daa2 hoi1 man1 zoeng3 daa2 hoi1 man1 zoeng3", "Open the mosquito net, open the mosquito net."],
@@ -93,7 +94,7 @@ export const songs = [
     ],
   },
   {
-    id: "little-star", icon: "⭐", color: "#2f5597", title: "小星星", titleJp: "siu2 sing1 sing1", titleEn: "Twinkle, twinkle, little star",
+    id: "little-star", video: "hNFdtxacNek", icon: "⭐", color: "#2f5597", title: "小星星", titleJp: "siu2 sing1 sing1", titleEn: "Twinkle, twinkle, little star",
     about: "Sung to the tune you already know. Cantonese wordings vary.",
     lines: [
       ["一閃一閃小星星，", "jat1 sim2 jat1 sim2 siu2 sing1 sing1", "Twinkle, twinkle, little star,"],
@@ -108,9 +109,11 @@ const isHan = (ch) => /\p{Script=Han}/u.test(ch);
 
 // Splits a line into [character, syllable] pairs; punctuation gets a null syllable.
 export function pair(text, jyutping) {
-  const syllables = jyutping.split(" ");
+  const syllables = jyutping ? jyutping.split(" ") : [];
   let i = 0;
   const pairs = [...text].map((ch) => [ch, isHan(ch) ? syllables[i++] : null]);
   if (i !== syllables.length) throw new Error(`${text}: ${i} characters, ${syllables.length} syllables`);
   return pairs;
 }
+
+export const videoUrl = (id) => `https://www.youtube.com/watch?v=${id}`;

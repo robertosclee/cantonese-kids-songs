@@ -1,8 +1,10 @@
-import { songs, pair } from "./songs.js";
+import { songs, pair, videoUrl } from "./songs.js";
+import { groups } from "./recordings.js";
 
 const app = document.getElementById("app");
 const synth = window.speechSynthesis;
 const show = { jp: true, en: true };
+let query = "";
 let run = 0; // Bumped to cancel whatever is being read aloud.
 
 function el(tag, props = {}, ...children) {
@@ -56,16 +58,52 @@ async function read(song, buttons, indexes, status) {
   stopReading();
 }
 
+// Lets "jyut gwong" match "jyut6 gwong1 gwong1", so nobody has to type tone numbers.
+const searchable = (...parts) => parts.join(" ").toLowerCase().replace(/([a-z])[1-6]\b/g, "$1");
+
+function card({ title, jp, en, icon, color, href, action }) {
+  const link = el("a", { href, style: color },
+    el("span", { className: "icon", ariaHidden: "true" }, icon),
+    el("span", { className: "name" }, el("strong", { lang: "zh-HK" }, title), ...(jp ? [el("small", { lang: "yue-Latn" }, jp)] : []), en),
+    el("span", { className: "action" }, action));
+  if (href.startsWith("https:")) Object.assign(link, { target: "_blank", rel: "noopener" });
+  const item = el("li", {}, link);
+  item.dataset.search = searchable(title, jp, en);
+  return item;
+}
+
 function renderList() {
   document.title = "Cantonese children's songs";
+  const sections = [
+    { name: "Sing along with the words", cards: songs.map((s) => card({ ...s, jp: s.titleJp, en: s.titleEn, href: `#${s.id}`, action: "Words" })) },
+    ...groups.map((g) => ({
+      name: g.name,
+      cards: g.songs.map(([video, title, jp, en]) => card({ title, jp, en, icon: g.icon, color: g.color, href: videoUrl(video), action: "YouTube ↗" })),
+    })),
+  ].map(({ name, cards }) => ({ cards, node: el("section", {}, el("h2", {}, name), el("ul", { className: "songs" }, ...cards)) }));
+
+  const count = el("p", { className: "status", role: "status" });
+  const search = el("input", { type: "search", value: query, placeholder: "Search 月光, gwong or moon", ariaLabel: "Search songs" });
+  const filter = () => {
+    query = search.value;
+    const wanted = searchable(query.trim());
+    let found = 0;
+    for (const { cards, node } of sections) {
+      for (const item of cards) item.hidden = !item.dataset.search.includes(wanted);
+      const visible = cards.filter((item) => !item.hidden).length;
+      node.hidden = visible === 0;
+      found += visible;
+    }
+    count.textContent = !wanted ? "" : found === 0 ? "No songs match. Try fewer letters." : `${found} ${found === 1 ? "song" : "songs"}`;
+  };
+  search.oninput = filter;
+
   app.replaceChildren(
     el("h1", {}, "Cantonese children's songs"),
-    el("p", { className: "intro" }, "Pick a song to see the words, how to say them, and what they mean."),
-    el("ul", { className: "songs" }, ...songs.map((s) =>
-      el("li", {}, el("a", { href: `#${s.id}`, style: s.color },
-        el("span", { className: "icon", ariaHidden: "true" }, s.icon),
-        el("span", {}, el("strong", { lang: "zh-HK" }, s.title), s.titleEn))))),
+    el("p", { className: "intro" }, `${songs.length + groups.flatMap((g) => g.songs).length} songs. The first ten have full words here, and the rest open a recording on YouTube.`),
+    search, count, ...sections.map((s) => s.node),
   );
+  filter();
 }
 
 function renderSong(song) {
@@ -105,9 +143,10 @@ function renderSong(song) {
     el("article", { style: song.color },
       el("header", { className: "song-head" },
         el("h1", { lang: "zh-HK" }, song.title), el("p", {}, song.titleJp), el("p", {}, song.titleEn)),
-      el("div", { className: "controls" }, play, toggle("jp", "Jyutping"), toggle("en", "English")),
+      el("div", { className: "controls" },
+        el("a", { className: "watch", href: videoUrl(song.video), target: "_blank", rel: "noopener" }, "Hear it sung ↗"), play, toggle("jp", "Jyutping"), toggle("en", "English")),
       status,
-      el("p", { className: "intro" }, `${song.about} Tap a line to hear it.`),
+      el("p", { className: "intro" }, `${song.about} Tap a line to hear it spoken. The recording's words may differ a little.`),
       lyrics),
   );
 }

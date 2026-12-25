@@ -9,9 +9,16 @@ h1, h2, p { margin: 0; }
 [lang="zh-HK"] { font-family: "Noto Sans HK", "Noto Sans CJK HK", "PingFang HK", "Microsoft JhengHei", sans-serif; }
 .intro { color: var(--soft); margin: .25rem 0 1.25rem; }
 
-.songs { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.songs { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 .songs a { display: flex; align-items: center; gap: 1rem; height: 100%; padding: .9rem 1rem; border-radius: 1rem; background: var(--song); color: #fff; text-decoration: none; }
 .songs .icon { font-size: 2rem; line-height: 1; }
+.songs .name { flex: 1; min-width: 0; }
+.songs small { display: block; font-size: .85rem; }
+.songs .action { flex: none; font-size: .85rem; }
+[hidden] { display: none !important; }
+section h2 { font-size: 1.2rem; margin: 1.75rem 0 .75rem; }
+input[type="search"] { width: 100%; min-height: 48px; padding: 0 1rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--soft); border-radius: 999px; }
+input + .status:not(:empty) { margin: .75rem 0 0; }
 .songs strong { display: block; font-size: 1.35rem; line-height: 1.3; }
 
 .back { display: inline-block; padding: .6rem 0; color: inherit; }
@@ -19,8 +26,8 @@ h1, h2, p { margin: 0; }
 .song-head h1 { font-size: clamp(1.7rem, 8vw, 2.5rem); line-height: 1.25; }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
-.controls button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
-.controls button[aria-pressed="true"], .controls .play { background: var(--song); border-color: var(--song); color: #fff; }
+.controls button, .controls .watch { display: inline-flex; align-items: center; color: inherit; text-decoration: none; min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.controls button[aria-pressed="true"], .controls .watch { background: var(--song); border-color: var(--song); color: #fff; }
 .status { color: var(--soft); }
 .status:not(:empty) { margin-bottom: 1rem; }
 
